@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>chams.3ds | Vendeur DS Moddé</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --orange: #ff8c42;
+            --orange-light: #ffaa6f;
+            --orange-dark: #e67a35;
+            --dark: #1a1a1a;
+            --dark-soft: #2d2d2d;
+            --gray: #666666;
+            --gray-light: #999999;
+            --white: #ffffff;
+            --bg: #fafafa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--dark);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 520px;
+            margin: 0 auto;
+            padding: 60px 24px;
+        }
+
+        /* Profile Section */
+        .profile {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .avatar-container {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 24px;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid var(--white);
+            box-shadow: 
+                0 4px 16px rgba(0, 0, 0, 0.08),
+                0 0 0 1px rgba(0, 0, 0, 0.04);
+            transition: transform 0.3s ease;
+        }
+
+        .avatar:hover {
+            transform: scale(1.05);
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .username {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+
+        .tagline {
+            font-size: 1rem;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 16px;
+            padding: 6px 14px;
+            background: var(--orange);
+            color: var(--white);
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        .badge-icon {
+            font-size: 0.9rem;
+        }
+
+        /* Links Section */
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .link {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 18px 24px;
+            background: var(--white);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--dark);
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .link::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 3px;
+            height: 100%;
+            background: var(--orange);
+            transform: scaleY(0);
+            transition: transform 0.2s ease;
+        }
+
+        .link:hover {
+            transform: translateX(4px);
+            border-color: var(--orange);
+            box-shadow: 0 4px 12px rgba(255, 140, 66, 0.15);
+        }
+
+        .link:hover::before {
+            transform: scaleY(1);
+        }
+
+        .link:active {
+            transform: translateX(2px);
+        }
+
+        .link-icon {
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--orange-light), var(--orange));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            box-shadow: 0 2px 8px rgba(255, 140, 66, 0.2);
+        }
+
+        .link-content {
+            flex: 1;
+        }
+
+        .link-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 2px;
+        }
+
+        .link-subtitle {
+            font-size: 0.875rem;
+            color: var(--gray-light);
+        }
+
+        .link-arrow {
+            font-size: 20px;
+            color: var(--gray-light);
+            transition: all 0.2s ease;
+        }
+
+        .link:hover .link-arrow {
+            color: var(--orange);
+            transform: translateX(4px);
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 48px;
+            padding-top: 32px;
+            border-top: 1px solid rgba(0, 0, 0, 0.06);
+            text-align: center;
+        }
+
+        .footer-text {
+            font-size: 0.875rem;
+            color: var(--gray-light);
+        }
+
+        .footer-link {
+            color: var(--orange);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--orange-dark);
+            text-decoration: underline;
+        }
+
+        .social-proof {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 20px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--orange);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 2px;
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .container {
+                padding: 40px 20px;
+            }
+
+            .username {
+                font-size: 1.75rem;
+            }
+
+            .link {
+                padding: 16px 20px;
+            }
+
+            .link-icon {
+                width: 44px;
+                height: 44px;
+                min-width: 44px;
+                font-size: 20px;
+            }
+
+            .social-proof {
+                gap: 16px;
+            }
+
+            .stat-number {
+                font-size: 1.25rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .profile {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .link {
+            animation: fadeInUp 0.6s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .link:nth-child(1) { animation-delay: 0.1s; }
+        .link:nth-child(2) { animation-delay: 0.2s; }
+        .link:nth-child(3) { animation-delay: 0.3s; }
+
+        .footer {
+            animation: fadeInUp 0.6s ease-out 0.4s both;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="profile">
+            <div class="avatar-container">
+                <div class="avatar">
+                    <img src="https://ugc.production.linktr.ee/e2bd5faf-4672-4fbe-a75b-861b966dfad2_30260051951b44f575e2d059d707ca39tplv-tiktokx-cropcenter-1080-1080.jpeg?io=true&size=avatar-v3_0" alt="chams.3ds">
+                </div>
+            </div>
+            <h1 class="username">chams.3ds</h1>
+            <p class="tagline">Vendeur DS Moddé • France</p>
+            <div class="badge">
+                <span class="badge-icon">🎮</span>
+                <span>Nintendo DS Expert</span>
+            </div>
+        </div>
+
+        <div class="links">
+            <a href="mailto:chams3ds@gmail.com" class="link">
+                <div class="link-icon">✉️</div>
+                <div class="link-content">
+                    <div class="link-title">Email</div>
+                    <div class="link-subtitle">chams3ds@gmail.com</div>
+                </div>
+                <div class="link-arrow">→</div>
+            </a>
+
+            <a href="https://www.tiktok.com/@chams.3ds?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer" class="link">
+                <div class="link-icon">🎵</div>
+                <div class="link-content">
+                    <div class="link-title">TikTok</div>
+                    <div class="link-subtitle">Tutoriels et démos DS moddées</div>
+                </div>
+                <div class="link-arrow">→</div>
+            </a>
+
+            <a href="https://www.vinted.fr/member/282250575-chams3ds" target="_blank" rel="noopener noreferrer" class="link">
+                <div class="link-icon">🛍️</div>
+                <div class="link-content">
+                    <div class="link-title">Vinted</div>
+                    <div class="link-subtitle">Consoles DS disponibles à la vente</div>
+                </div>
+                <div class="link-arrow">→</div>
+            </a>
+        </div>
+
+        <div class="footer">
+            <div class="social-proof">
+                <div class="stat">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Satisfait</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">🇫🇷</div>
+                    <div class="stat-label">France</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">⚡</div>
+                    <div class="stat-label">Rapide</div>
+                </div>
+            </div>
+            <p class="footer-text" style="margin-top: 24px;">
+                Toutes les consoles sont testées et garanties
+            </p>
+        </div>
+    </div>
+</body>
+</html>
